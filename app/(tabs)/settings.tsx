@@ -1,37 +1,24 @@
-import useTheme, { ColorScheme } from "@/hooks/useTheme";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, Switch, StyleSheet } from 'react-native';
+import useTheme from '@/hooks/useTheme';
 
 export default function SettingsScreen() {
-  const { colors, toggleDarkMode } = useTheme();
-
-  const styles = createSettingStyles(colors);
+  const { colors, isDark, toggleTheme } = useTheme();
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={styles.container}>
-        <Text style={styles.text}>Settings</Text>
-        <TouchableOpacity onPress={toggleDarkMode}>
-          <Text>Toggle Dark Mode</Text>
-        </TouchableOpacity>
+    <View style={[styles.container, { backgroundColor: colors.surface }]}>
+      <Text style={[styles.title, { color: colors.text }]}>Налаштування</Text>
+      
+      <View style={styles.themeRow}>
+        <Text style={[styles.label, { color: colors.text }]}>Темна тема</Text>
+        <Switch value={isDark} onValueChange={toggleTheme} />
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
-const createSettingStyles = (colors: ColorScheme) => {
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      padding: 16,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: colors.bg,
-    },
-    text: {
-      fontSize: 45,
-      color: colors.text,
-    },
-  });
-  return styles;
-};
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 20 },
+  title: { fontSize: 28, fontWeight: 'bold', marginBottom: 30 },
+  themeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  label: { fontSize: 20 },
+});

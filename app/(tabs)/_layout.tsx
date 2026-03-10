@@ -1,8 +1,8 @@
-import { Tabs } from "expo-router";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import useTheme from "@/hooks/useTheme";
+import useTheme from '@/hooks/useTheme';
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
 
-export default function RootLayout() {
+export default function TabsLayout() {
   const { colors } = useTheme();
 
   return (
@@ -10,35 +10,36 @@ export default function RootLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
+        tabBarInactiveTintColor: colors.text,
         tabBarStyle: {
           backgroundColor: colors.surface,
+          borderTopWidth: 4,
+          borderTopColor: colors.primary,
           height: 90,
           paddingTop: 10,
-          borderTopWidth: 5,
-          borderTopColor: colors.border,
         },
         tabBarLabelStyle: {
           fontSize: 18,
-          fontWeight: "bold",
+          fontWeight: 'bold',
+          color: colors.text,
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Notes",
+          title: 'Notes',
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="speaker-notes" size={size} color={color} />
+            <Ionicons name="list" size={size} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
+          title: 'Settings',
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="settings" size={size} color={color} />
+            <Ionicons name="settings" size={size} color={color} />
           ),
         }}
       />
